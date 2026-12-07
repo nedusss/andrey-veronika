@@ -7,7 +7,7 @@
 html{scroll-behavior:smooth}
 html:has(#rsvp:focus-within){scroll-behavior:auto}
 @media (pointer:coarse){
-  body:has(#rsvp :is(input[name="guest"], textarea):focus) .music{visibility:hidden}
+  body:has(#rsvp :is(input[name="guest"], input[name="companion"], textarea):focus) .music{visibility:hidden}
 }
 body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 html.sealed{overflow:hidden}
@@ -732,3 +732,6 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   filter: drop-shadow(0 4px 5px #31221728);
   pointer-events: none;
 }
+
+#companion-field:not([hidden]){margin-top:14px}
+#companion-field[hidden]{display:none}

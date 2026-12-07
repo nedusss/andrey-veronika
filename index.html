@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#252719">
   <title>Андрей и Вероника · 16 июля 2027</title>
   <meta name="description" content="Приглашение на свадьбу Андрея и Вероники, 16 июля 2027 года.">
-  <link rel="stylesheet" href="style.css?v=stable-rsvp">
-  <script defer src="app.js?v=smooth-timeline"></script>
+  <link rel="stylesheet" href="style.css?v=companion">
+  <script defer src="app.js?v=companion"></script>
 </head>
 <body>
   <div class="cover" id="cover">
@@ -191,6 +191,9 @@
                   <label class="choice"><input type="radio" name="party" value="solo"><span>Приду один / одна</span></label>
                   <label class="choice"><input type="radio" name="party" value="pair"><span>Приду с парой</span></label>
                 </div>
+                <label class="field" id="companion-field" hidden>Имя и фамилия спутника
+                  <input name="companion" maxlength="120" placeholder="Кто придёт с вами?" disabled>
+                </label>
               </fieldset>
               <fieldset>
                 <legend>Какие напитки предпочитаете?</legend>
@@ -217,7 +220,7 @@
 
       <section class="adult-note wrap" id="adult-note" aria-labelledby="wishes-title">
         <h2 id="wishes-title">Пожелания</h2>
-        <p>В этот особенный день мы хотим наслаждаться праздником в компании взрослых. В связи с особенностями площадки, к сожалению, у нас нет возможности пригласить маленьких гостей.</p>
+        <p>С любовью и уважением просим оставить ваших малышей дома, чтобы вы могли полностью насладиться нашим днем.</p>
       </section>
     </div>
 

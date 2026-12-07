@@ -176,6 +176,8 @@ if (new URLSearchParams(location.search).get('note') === 'off') {
 
 const form = document.querySelector('#rsvp');
 const partyChoice = form.querySelector('input[name=party]');
+const companion = form.elements.companion;
+const companionField = document.querySelector('#companion-field');
 const response = document.querySelector('#response');
 const drinkOptions = [...form.querySelectorAll('input[name=drinks]')];
 const softOption = drinkOptions.find(option => option.value === 'soft');
@@ -195,12 +197,17 @@ if (sheetEndpoint) {
 
 function updateAttendance() {
   partyChoice.required = form.elements.attendance.value === 'yes';
+  const withCompanion = partyChoice.required && form.elements.party.value === 'pair';
+  companionField.hidden = !withCompanion;
+  companion.disabled = !withCompanion;
+  companion.required = withCompanion;
+  companion.setCustomValidity('');
 }
 
 // Keep the keyboard and scroll position stable when tapping a choice while typing.
 const touchInput = matchMedia('(pointer: coarse)');
 const editingText = () => form.contains(document.activeElement) &&
-  document.activeElement.matches('input[name="guest"], textarea');
+  document.activeElement.matches('input[name="guest"], input[name="companion"], textarea');
 
 form.addEventListener('pointerdown', event => {
   if (touchInput.matches && editingText() && event.target.closest('.choice')) {
@@ -216,7 +223,7 @@ form.addEventListener('click', event => {
   choice.querySelector('input').click();
 });
 form.addEventListener('change', event => {
-  if (event.target.name === 'attendance') updateAttendance();
+  if (['attendance', 'party'].includes(event.target.name)) updateAttendance();
   if (event.target.name === 'drinks' && event.target.checked) {
     if (event.target === softOption) {
       drinkOptions.filter(option => option !== softOption).forEach(option => { option.checked = false; });
@@ -235,6 +242,7 @@ try {
     form.elements.attendance.value = saved.attendance ?? '';
     form.elements.party.value = saved.party ?? '';
     form.elements.allergy.value = saved.allergy ?? '';
+    companion.value = saved.companion ?? '';
     drinkOptions.forEach(option => { option.checked = saved.drinks?.includes(option.value) ?? false; });
   }
 } catch {
@@ -242,7 +250,10 @@ try {
 }
 updateAttendance();
 
+companion.addEventListener('input', () => companion.setCustomValidity(''));
+
 form.elements.guest.addEventListener('input', () => {
+  companion.setCustomValidity('');
   form.elements.guest.setCustomValidity('');
   response.textContent = '';
 });
@@ -259,7 +270,17 @@ form.addEventListener('submit', async event => {
   }
   const attendance = data.get('attendance');
   const confirmed = attendance === 'yes';
+  const companionName = (data.get('companion') ?? '').trim();
+  const guestNames = companionName ? `${guest} / ${companionName}` : guest;
+  if (companion.required && (!companionName || guestNames.length > 120)) {
+    companion.setCustomValidity(companionName
+      ? 'Сократите имена. Вместе они должны занимать до 117 символов.'
+      : 'Введите имя и фамилию спутника.');
+    form.reportValidity();
+    return;
+  }
   const reply = {
+    companion: companionName,
     guest,
     attendance,
     party: confirmed ? data.get('party') : null,
@@ -279,7 +300,7 @@ form.addEventListener('submit', async event => {
       const result = await fetch(sheetEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: JSON.stringify({ ...reply, id: responseId }),
+        body: JSON.stringify({ ...reply, guest: guestNames, id: responseId }),
         signal: AbortSignal.timeout(25000)
       });
       if (!result.ok || (await result.json()).ok !== true) throw new Error('Unconfirmed response');
