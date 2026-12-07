@@ -3,6 +3,12 @@ const invitation = document.querySelector('#invitation');
 const openLetter = document.querySelector('#open-letter');
 const soundtrack = document.querySelector('#soundtrack');
 const music = document.querySelector('#music');
+function updateMusicButtonSize() {
+  music.classList.toggle('music-compact', window.scrollY > 24);
+}
+
+window.addEventListener('scroll', updateMusicButtonSize, { passive: true });
+window.addEventListener('pageshow', updateMusicButtonSize);
 const film = document.querySelector('#film');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 

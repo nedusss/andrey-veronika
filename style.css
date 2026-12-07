@@ -5,6 +5,12 @@
 :root{--ink:#30271e;--cream:#f6eee1;--program-paper:#f0d7df;--wine:#681f37;--olive:#282e21;--frame-olive:#68704f;--frame-olive-muted:#858e6c;--frame-olive-light:#bfc5a5;--gold:#e5c4a0;--paper:#f0dfc8;--serif:Cormorant,Georgia,serif;--script:Vibes,BadScript,Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html:has(#rsvp :is(input[name="guest"], textarea):focus){scroll-behavior:auto}
+.music.music-compact{width:44px;height:44px;padding:0;justify-content:center;aspect-ratio:1;border-radius:50%}
+.music.music-compact span{display:none}
+@media (pointer:coarse){
+  body:has(#rsvp :is(input[name="guest"], textarea):focus) .music{visibility:hidden}
+}
 body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 html.sealed{overflow:hidden}
 .sealed:not(.unsealing) main{visibility:hidden}
