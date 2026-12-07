@@ -51,6 +51,7 @@ openLetter.addEventListener('click', async () => {
 }, { once: true });
 
 music.addEventListener('click', () => {
+  music.classList.add('music-compact');
   if (soundtrack.paused) soundtrack.play().catch(updateMusicButton);
   else soundtrack.pause();
 });
@@ -177,6 +178,24 @@ function updateAttendance() {
   partyChoice.required = form.elements.attendance.value === 'yes';
 }
 
+// Keep the keyboard and scroll position stable when tapping a choice while typing.
+const touchInput = matchMedia('(pointer: coarse)');
+const editingText = () => form.contains(document.activeElement) &&
+  document.activeElement.matches('input[name="guest"], textarea');
+
+form.addEventListener('pointerdown', event => {
+  if (touchInput.matches && editingText() && event.target.closest('.choice')) {
+    event.preventDefault();
+  }
+});
+
+form.addEventListener('click', event => {
+  if (!event.isTrusted || event.detail === 0 || !touchInput.matches || !editingText()) return;
+  const choice = event.target.closest('.choice');
+  if (!choice || event.target.matches('input')) return;
+  event.preventDefault();
+  choice.querySelector('input').click();
+});
 form.addEventListener('change', event => {
   if (event.target.name === 'attendance') updateAttendance();
   if (event.target.name === 'drinks' && event.target.checked) {

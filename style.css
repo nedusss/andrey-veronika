@@ -5,9 +5,7 @@
 :root{--ink:#30271e;--cream:#f6eee1;--program-paper:#f0d7df;--wine:#681f37;--olive:#282e21;--frame-olive:#68704f;--frame-olive-muted:#858e6c;--frame-olive-light:#bfc5a5;--gold:#e5c4a0;--paper:#f0dfc8;--serif:Cormorant,Georgia,serif;--script:Vibes,BadScript,Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html:has(#rsvp :is(input[name="guest"], textarea):focus){scroll-behavior:auto}
-.music.music-compact{width:44px;height:44px;padding:0;justify-content:center;aspect-ratio:1;border-radius:50%}
-.music.music-compact span{display:none}
+html:has(#rsvp:focus-within){scroll-behavior:auto}
 @media (pointer:coarse){
   body:has(#rsvp :is(input[name="guest"], textarea):focus) .music{visibility:hidden}
 }
@@ -155,7 +153,10 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 @keyframes title-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 .hero-next{position:absolute;bottom:32px;left:50%;translate:-50% 0;text-decoration:none;line-height:1.25;font-size:.875rem}
 .hero-next span{display:block;font-size:1.35rem}
-.music{position:fixed;z-index:3;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--frame-olive-light);border-radius:30px;background:#30251eea;color:#fff3e1;padding:8px 15px;box-shadow:0 4px 16px #211d1740;font-size:.875rem}
+.music{position:fixed;z-index:3;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--frame-olive-light);border-radius:30px;background:#30251eea;color:#fff3e1;padding:8px 15px;box-shadow:0 4px 16px #211d1740;font-size:.875rem;width:184px;height:44px;overflow:hidden;white-space:nowrap;transition:width .34s ease,padding .34s ease,gap .34s ease}
+.music span{min-width:0;transition:opacity .2s ease}
+.music.music-compact{width:44px;padding-inline:16px;gap:0}
+.music.music-compact span{opacity:0}
 .date-section,.dress,.guest-details,.program,.countdown{padding-block:clamp(70px,10vw,145px)}
 .date-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
 .intro p{max-width:35ch;margin:25px 0}
