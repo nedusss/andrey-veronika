@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru" class="sealed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252719">
+  <title>Андрей и Вероника · 16 июля 2027</title>
+  <meta name="description" content="Приглашение на свадьбу Андрея и Вероники, 16 июля 2027 года.">
+  <link rel="stylesheet" href="style.css?v=powder-program">
+  <script defer src="app.js?v=guest-replies"></script>
+</head>
+<body>
+  <div class="cover" id="cover">
+    <button class="open-letter" id="open-letter" type="button" aria-label="Открыть приглашение">
+      <span class="envelope" aria-hidden="true">
+        <span class="envelope-fold fold-left"></span>
+        <span class="envelope-fold fold-right"></span>
+        <span class="envelope-fold fold-bottom"></span>
+        <span class="envelope-fold fold-top"></span>
+        <img class="wax" src="assets/envelope-heart-seal.webp" alt="">
+        <span class="envelope-heading">Свадебное приглашение</span>
+      </span>
+      <span class="open-label">Открыть приглашение</span>
+    </button>
+  </div>
+
+  <button class="music" id="music" type="button" aria-pressed="false" aria-label="Включить музыку" hidden>♪ <span>Включить музыку</span></button>
+  <audio id="soundtrack" src="assets/a-thousand-years-photo.mp3" preload="auto" loop></audio>
+  <main id="invitation" inert>
+    <header class="hero">
+      <video id="film" muted playsinline preload="none" poster="assets/hero.webp" aria-hidden="true" src="assets/film.mp4"></video>
+      <img class="hero-photo" src="assets/couple-cover.webp" alt="Андрей и Вероника на фоне гор" width="960" height="1280">
+      <div class="hero-inner">
+        <p class="eyebrow">Мы женимся</p>
+        <h1 tabindex="-1"><span class="initial">А</span>ндрей <i>и</i> Вероника</h1>
+        <p class="hero-date"><time datetime="2027-07-16">16 июля 2027</time></p>
+      </div>
+      <a href="#date" class="hero-next">К приглашению <span aria-hidden="true">⌄</span></a>
+    </header>
+
+    <section class="date-section" id="date">
+      <div class="wrap date-layout">
+        <div class="intro">
+          <h2>Дорогие<br>родные и друзья!</h2>
+          <p>Мы будем счастливы разделить с вами день, когда станем семьёй. Приглашаем вас на нашу свадьбу!</p>
+          <div class="ornament-bouquet" data-ornament aria-hidden="true">
+            <img class="ornament-branch" src="assets/ornament-olive.webp" alt="" loading="lazy" decoding="async">
+            <img class="ornament-flower" src="assets/ornament-flower.webp" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="calendar">
+          <div class="calendar-picture">
+            <img class="calendar-photo" src="assets/couple-calendar.webp" alt="Андрей и Вероника на закате" width="960" height="1280" loading="lazy" decoding="async">
+            <h3 id="calendar-month">Июль 2027</h3>
+            <table aria-labelledby="calendar-month"><thead class="sr-only"><tr><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Вс</th></tr></thead><tbody id="calendar"></tbody></table>
+          </div>
+          <svg class="ring-scene" viewBox="34 694 521 256" role="img" aria-labelledby="ring-scene-title">
+            <title id="ring-scene-title">Рука надевает обручальное кольцо на палец</title>
+            <defs>
+              <image id="hands-source" href="assets/calendar-reference.png" width="589" height="1280"/>
+              <clipPath id="holding-crop"><path d="M34 694H281V752L255 753 247 751 243 755 239 765 242 775 251 777 255 789 229 804 196 823 168 950H34Z"/></clipPath>
+              <clipPath id="receiving-crop"><path d="M258 765H555V950H219V809L235 802 265 792 257 780Z"/></clipPath>
+            </defs>
+            <use href="#hands-source" clip-path="url(#receiving-crop)"/>
+            <g class="ring-band">
+              <g transform="translate(248 761) rotate(23)">
+                <ellipse class="ring-loose" rx="4.3" ry="11.5"/>
+                <path class="ring-seated" d="M0 -6.5C-6 -5 -6 5 0 6.5"/>
+                <path class="ring-highlight" d="M-1 -5.8C-5 -4 -5 3 -2 5.2"/>
+              </g>
+            </g>
+            <g class="ring-holding"><use href="#hands-source" clip-path="url(#holding-crop)"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="venue" aria-labelledby="venue-title">
+      <img class="venue-photo" src="assets/venue-photo.webp" alt="Шатёр «Адмирал» и площадка для выездной церемонии" width="853" height="1280" loading="lazy">
+      <div class="wrap venue-content">
+        <h2 id="venue-title">Место встречи</h2>
+        <p class="venue-name">Шатёр «Адмирал»</p>
+        <address>Дзержинск, посёлок Желнино<br>ул. Чкалова, 22А</address>
+        <a class="pill venue-map" href="https://yandex.ru/maps/org/admiral/129108788046/" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+      </div>
+    </section>
+
+    <section class="program" aria-labelledby="program-title">
+      <div class="wrap">
+        <img class="ornament-rose" src="assets/ornament-rose.webp" alt="" data-ornament loading="lazy" decoding="async">
+        <h2 id="program-title">Программа нашего дня</h2>
+        <div class="timeline">
+          <svg class="trail" aria-hidden="true"><path id="route"/></svg>
+          <svg class="timeline-heart" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C38 76 4 56 2 30 0 12 14 1 28 2c11 1 18 8 22 17 4-9 12-16 23-17 15-1 26 11 25 28-2 26-36 46-48 60z"/></svg>
+          <ol>
+            <li>
+              <svg class="event-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="toast-glass toast-left"><path d="M20 8h12l-1 16c-.4 5-3 8-5 8s-4.6-3-5-8zM26 32v18M19 51h14M21 17h10"/></g>
+                <g class="toast-glass toast-right"><path d="M36 12h12l-1 16c-.4 5-3 8-5 8s-4.6-3-5-8zM42 36v14M35 51h14M37 21h10"/></g>
+                <path class="toast-spark" d="M50 6l3-3M54 10l4-1M46 5l-1-3"/>
+              </svg>
+              <time datetime="15:30">15:30</time><h3>Сбор гостей</h3>
+            </li>
+            <li>
+              <svg class="event-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="ceremony-band" cx="24" cy="38" r="13"/>
+                <g class="ceremony-diamond"><circle cx="40" cy="38" r="13"/><path d="M36 24l4-7 4 7-4 3z"/></g>
+                <path class="ceremony-spark" d="M50 12l3-3M53 18h4M46 9V5"/>
+              </svg>
+              <time datetime="16:00">16:00</time><h3>Начало выездной регистрации</h3><p>самый трогательный момент</p>
+            </li>
+            <li>
+              <svg class="event-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="plate-rim"><circle cx="32" cy="34" r="17"/><circle cx="32" cy="34" r="11"/></g>
+                <path class="plate-fork" d="M8 16v10c0 3 2 4 3 4v20M11 16v8M14 16v10c0 3-2 4-3 4"/>
+                <path class="plate-knife" d="M56 16c-4 2-5 8-5 14h5v20"/>
+                <path class="plate-heart" d="M28 33c-2-2-2-4 0-5 2 0 3 2 4 4 1-2 2-4 4-4 2 1 2 3 0 5l-4 4z"/>
+              </svg>
+              <time datetime="16:30">16:30</time><h3>Начало банкета</h3><p>ужин, тёплые слова и танцы</p>
+            </li>
+            <li>
+              <svg class="event-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="cake-body">
+                  <path d="M13 44h38v10H13zM18 30h28v14H18zM12 54h40M32 29v-8M18 36q4 5 8 0 4 5 8 0 4 5 8 0h4"/>
+                  <path class="cake-flame" d="M32 9c5 5 4 9 0 9s-5-4 0-9z"/>
+                </g>
+              </svg>
+              <time datetime="20:00">20:00</time><h3>Торт</h3>
+            </li>
+            <li>
+              <svg class="event-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="dance-notes"><path d="M24 46V14l26-6v32M24 22l26-6"/><circle cx="18" cy="46" r="6"/><circle cx="44" cy="40" r="6"/></g>
+                <path class="dance-stars" d="M8 20l2-4 2 4-2 4zM56 52l2-4 2 4-2 4z"/>
+              </svg>
+              <time datetime="21:00">21:00</time><h3>Дискотека</h3>
+            </li>
+            <li>
+              <svg class="event-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M14 47h36"/>
+                <defs><clipPath id="evening-horizon"><rect width="64" height="47"/></clipPath></defs>
+                <g clip-path="url(#evening-horizon)"><path class="evening-sun" d="M20 46c1-8 5-12 12-12s11 4 12 12"/></g>
+                <path class="evening-rays" d="M32 11v15M16 20l6 8M48 20l-6 8M12 34l6 2M52 34l-6 2"/>
+              </svg>
+              <time datetime="23:00">23:00</time><h3>Конец банкета</h3>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="dress" aria-labelledby="dress-title">
+      <div class="wrap">
+        <img class="ornament-bow" src="assets/ornament-bow.webp" alt="" data-ornament loading="lazy" decoding="async">
+        <h2 id="dress-title">Дресс-<br>код</h2>
+        <ul class="palette" aria-label="Палитра дресс-кода">
+          <li class="palette-dark" style="--swatch:#721434">Бордовый</li>
+          <li style="--swatch:#d399a8">Пудровый</li>
+          <li style="--swatch:#ead8ba">Шампань</li>
+          <li style="--swatch:#a9ae8c">Шалфейный</li>
+          <li style="--swatch:#858965">Оливковый</li>
+          <li class="palette-dark" style="--swatch:#56362d">Шоколадный</li>
+        </ul>
+        <p>Будем рады, если вы поддержите палитру нашей свадьбы.</p>
+      </div>
+    </section>
+
+    <div class="guest-details">
+      <section class="rsvp" aria-labelledby="rsvp-title">
+        <div class="wrap rsvp-layout">
+          <div class="rsvp-intro">
+            <img class="rsvp-flower" src="assets/rsvp-flower.webp" alt="" width="320" height="320" data-ornament loading="lazy" decoding="async">
+            <h2 id="rsvp-title">Анкета гостя</h2>
+            <p>Пожалуйста, сообщите, сможете ли вы быть с нами.</p>
+          </div>
+          <form id="rsvp" aria-labelledby="rsvp-title">
+            <label class="field">
+              <span class="sr-only">Имя и фамилия</span>
+              <input name="guest" autocomplete="name" placeholder="Имя и фамилия" required maxlength="120">
+            </label>
+            <fieldset>
+              <legend>Сможете присутствовать?</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="attendance" value="yes" required><span>Да, буду</span></label>
+                <label class="choice"><input type="radio" name="attendance" value="no"><span>К сожалению, нет</span></label>
+              </div>
+            </fieldset>
+            <fieldset id="attending" aria-label="Детали визита">
+              <fieldset>
+                <legend>Будете одни или с парой?</legend>
+                <div class="choice-grid">
+                  <label class="choice"><input type="radio" name="party" value="solo"><span>Приду один / одна</span></label>
+                  <label class="choice"><input type="radio" name="party" value="pair"><span>Приду с парой</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Какие напитки предпочитаете?</legend>
+                <div class="choice-grid drinks">
+                  <label class="choice"><input type="checkbox" name="drinks" value="red"><span>Красное вино</span></label>
+                  <label class="choice"><input type="checkbox" name="drinks" value="white"><span>Белое вино</span></label>
+                  <label class="choice"><input type="checkbox" name="drinks" value="whisky"><span>Виски</span></label>
+                  <label class="choice"><input type="checkbox" name="drinks" value="vodka"><span>Водка</span></label>
+                  <label class="choice"><input type="checkbox" name="drinks" value="soft"><span>Только безалкогольные</span></label>
+                </div>
+              </fieldset>
+              <label class="field">Есть ли аллергия?
+                <textarea name="allergy" rows="2" maxlength="400" placeholder="Если есть, напишите на что"></textarea>
+              </label>
+            </fieldset>
+            <div class="rsvp-actions">
+              <button type="submit" class="pill">Сохранить ответ</button>
+              <p class="form-note">В локальной версии ответ сохраняется в этом браузере.</p>
+              <p class="status" id="response" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="adult-note wrap" id="adult-note" aria-labelledby="wishes-title">
+        <h2 id="wishes-title">Пожелания</h2>
+        <p>В этот особенный день мы хотим наслаждаться праздником в компании взрослых. В связи с особенностями площадки, к сожалению, у нас нет возможности пригласить маленьких гостей.</p>
+      </section>
+    </div>
+
+    <footer class="countdown">
+      <img class="ending-photo" src="assets/couple-on-water.webp" alt="Андрей и Вероника на лодке" width="960" height="1280" loading="lazy" decoding="async">
+      <div class="ending-copy">
+        <h2 id="countdown-title">До нашей встречи</h2>
+        <div class="clock" id="clock" role="timer" aria-labelledby="countdown-title"></div>
+        <p>С любовью,<br><span><b class="initial">А</b>ндрей и Вероника</span></p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
+
+
