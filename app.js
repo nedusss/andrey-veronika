@@ -118,16 +118,35 @@ for (const event of events) eventObserver.observe(event.querySelector('.event-ic
 
 let routeLength = 0;
 let heartFrame = 0;
+let heartProgress;
+let lastHeartFrame;
 
-function moveTimelineHeart() {
-  heartFrame = 0;
-  if (!routeLength || reducedMotion.matches) return;
-  const { top, height } = timeline.getBoundingClientRect();
-  const progress = Math.max(0, Math.min(1, (innerHeight * 0.55 - top) / height));
-  const point = route.getPointAtLength(progress * routeLength);
-  timelineHeart.style.transform = `translate(${point.x}px, ${point.y}px)`;
+function scheduleTimelineHeart() {
+  if (!heartFrame) heartFrame = requestAnimationFrame(moveTimelineHeart);
 }
 
+function moveTimelineHeart(now) {
+  heartFrame = 0;
+  if (!routeLength || reducedMotion.matches) {
+    heartProgress = undefined;
+    lastHeartFrame = undefined;
+    return;
+  }
+
+  const { top, height } = timeline.getBoundingClientRect();
+  const target = Math.max(0, Math.min(1, (document.documentElement.clientHeight * 0.55 - top) / height));
+  const elapsed = lastHeartFrame === undefined ? 16 : Math.min(now - lastHeartFrame, 32);
+  lastHeartFrame = now;
+  heartProgress ??= target;
+  heartProgress += (target - heartProgress) * (1 - Math.exp(-elapsed / 85));
+
+  const moving = Math.abs(target - heartProgress) * routeLength > 0.35;
+  if (!moving) heartProgress = target;
+  const point = route.getPointAtLength(heartProgress * routeLength);
+  timelineHeart.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+  if (moving) scheduleTimelineHeart();
+  else lastHeartFrame = undefined;
+}
 function layoutTimeline() {
   const width = timeline.clientWidth;
   let previousX = width / 2;
@@ -143,13 +162,13 @@ function layoutTimeline() {
   });
   route.setAttribute('d', path);
   routeLength = route.getTotalLength();
-  moveTimelineHeart();
+  scheduleTimelineHeart();
 }
 
 new ResizeObserver(layoutTimeline).observe(timeline);
-addEventListener('scroll', () => {
-  if (!heartFrame) heartFrame = requestAnimationFrame(moveTimelineHeart);
-}, { passive: true });
+addEventListener('scroll', scheduleTimelineHeart, { passive: true });
+addEventListener('resize', scheduleTimelineHeart);
+reducedMotion.addEventListener('change', scheduleTimelineHeart);
 
 if (new URLSearchParams(location.search).get('note') === 'off') {
   document.querySelector('#adult-note').hidden = true;
