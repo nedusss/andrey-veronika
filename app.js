@@ -207,7 +207,7 @@ function updateAttendance() {
 // Keep the keyboard and scroll position stable when tapping a choice while typing.
 const touchInput = matchMedia('(pointer: coarse)');
 const editingText = () => form.contains(document.activeElement) &&
-  document.activeElement.matches('input[name="guest"], input[name="companion"], textarea');
+  document.activeElement.matches('input[name="guest"], input[name="companion"], input[name="song"], textarea');
 
 form.addEventListener('pointerdown', event => {
   if (touchInput.matches && editingText() && event.target.closest('.choice')) {
@@ -242,6 +242,7 @@ try {
     form.elements.attendance.value = saved.attendance ?? '';
     form.elements.party.value = saved.party ?? '';
     form.elements.allergy.value = saved.allergy ?? '';
+    form.elements.song.value = saved.song ?? '';
     companion.value = saved.companion ?? '';
     drinkOptions.forEach(option => { option.checked = saved.drinks?.includes(option.value) ?? false; });
   }
@@ -281,6 +282,7 @@ form.addEventListener('submit', async event => {
   }
   const reply = {
     companion: companionName,
+    song: confirmed ? data.get('song').trim() : '',
     guest,
     attendance,
     party: confirmed ? data.get('party') : null,

@@ -7,7 +7,7 @@
 html{scroll-behavior:smooth}
 html:has(#rsvp:focus-within){scroll-behavior:auto}
 @media (pointer:coarse){
-  body:has(#rsvp :is(input[name="guest"], input[name="companion"], textarea):focus) .music{visibility:hidden}
+  body:has(#rsvp :is(input[name="guest"], input[name="companion"], input[name="song"], textarea):focus) .music{visibility:hidden}
 }
 body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 html.sealed{overflow:hidden}
