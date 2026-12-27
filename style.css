@@ -788,30 +788,32 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 .fabric-corner img{position:absolute;object-fit:contain;filter:drop-shadow(0 3px 4px #25131235)}
 .fabric-leaves{width:93%;height:100%;left:5%;top:0;transform-origin:20% 28%}
 .fabric-flower{width:70%;height:92%;left:-8%;top:8%;transform-origin:55% 65%}
-.date-left{top:-1.5rem;left:-2%;rotate:24deg}
-.date-right{top:clamp(195px,28vw,370px);right:-5%;rotate:145deg}
-.dress-left{top:-1rem;left:-2%;rotate:15deg}
-.rsvp-right{top:clamp(-100px,-9vw,-36px);right:-2%;rotate:165deg}
 @media(prefers-reduced-motion:no-preference){
  .fabric-leaves{animation:fabric-sway 7s ease-in-out infinite alternate}
  .fabric-flower{animation:fabric-sway 9s -3s ease-in-out infinite alternate-reverse}
  @keyframes fabric-sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg) translateY(3px)}}
 }
-.date-left{width:min(39vw,320px);left:-6%;top:-2%;rotate:25deg}
-.date-right{width:min(34vw,265px);right:-14%;top:205px;rotate:135deg}
-.dress-left,.rsvp-right{width:min(48vw,365px);aspect-ratio:1.04}
-.dress-left{left:-10%;top:-2%;rotate:-18deg}
-.rsvp-right{right:-8%;top:clamp(-168px,-29vw,-90px);rotate:166deg}
-.dress-left .fabric-flower,.rsvp-right .fabric-flower{width:85%;height:90%;left:-5%;filter:brightness(.76) drop-shadow(0 6px 9px #24061066)}
-.dress-left .fabric-leaves,.rsvp-right .fabric-leaves{width:68%;left:34%;top:-7%;rotate:-27deg;filter:brightness(.85) sepia(.24)}
-.burgundy-fabric .dress{padding-top:clamp(128px,38vw,228px);padding-bottom:clamp(92px,27vw,178px)}
+.date-left{width:min(31vw,210px);left:-4%;top:-12px;scale:-1 1}
+.date-right{width:min(25vw,185px);right:-10%;top:205px;rotate:-24deg}
+.dress-left,.rsvp-right{width:min(36vw,230px);aspect-ratio:1.04}
+.dress-left{left:-6%;top:4px}
+.rsvp-right{right:-5%;top:clamp(-156px,-26vw,-82px);scale:-1 1}
+.dress-left .fabric-flower,.rsvp-right .fabric-flower{
+  width:78%;height:84%;left:-2%;top:10%;
+  filter:brightness(.76) drop-shadow(0 6px 9px #24061066);
+}
+.dress-left .fabric-leaves,.rsvp-right .fabric-leaves{
+  width:65%;left:39%;top:-12%;rotate:-18deg;
+  filter:brightness(.85) sepia(.24);
+}
+.burgundy-fabric .dress{padding-top:clamp(114px,33vw,204px);padding-bottom:clamp(102px,30vw,186px)}
 .burgundy-fabric .guest-details{padding-top:0}
 .adult-note{text-shadow:0 1px 5px #26040e}
 @media(max-width:720px){
   .date-section{padding-top:clamp(55px,14vw,95px)}
   .intro h2{font-size:clamp(32px,8.5vw,53px);line-height:1}
   .intro p{max-width:73vw;font-size:clamp(14px,3.8vw,19px);margin:18px auto}
-  .ornament-bouquet{width:30vw}
+  .ornament-bouquet{width:min(27vw,140px)}
   .date-layout{gap:15px}
   .date-right{top:clamp(186px,47vw,280px)}
   .dress > .wrap{width:93%;padding:35px 20px 30px}
