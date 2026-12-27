@@ -32,6 +32,11 @@ openLetter.addEventListener('click', async () => {
   openLetter.disabled = true;
   soundtrack.play().catch(updateMusicButton);
   if (!reducedMotion.matches) {
+    cover.classList.add('illuminated');
+    const lights = cover.getAnimations({ subtree: true }).filter(animation =>
+      ['sprig-glow', 'seal-glow'].includes(animation.animationName)
+    );
+    await Promise.allSettled(lights.map(animation => animation.finished));
     root.classList.add('unsealing');
     cover.classList.add('opening');
     const revealAnimations = [...cover.getAnimations({ subtree: true }), ...heroPhoto.getAnimations()];
