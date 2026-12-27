@@ -754,3 +754,41 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 .envelope .wax{
   filter:drop-shadow(0 0 7px #ffe0a2b3) drop-shadow(0 0 25px #ff9a38b8) drop-shadow(0 6px 6px #24160c);
 }
+/* Satin folds and a slowly shifting reflection. */
+.date-section,.dress{
+  position:relative;
+  isolation:isolate;
+}
+.date-section,.dress{overflow:clip}
+.date-section{
+  background:#e9e3cb;
+  --satin-shadow:#575d34a6;
+  --satin-fold:#9295759c;
+  --satin-light:#fff9decc;
+}
+.dress{
+  background:#40131e;
+  --satin-shadow:#15030abf;
+  --satin-fold:#78283eae;
+  --satin-light:#bf768e9e;
+}
+.date-section::before,.dress::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-12%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 86% 22%,var(--satin-shadow),transparent 44%),
+    radial-gradient(ellipse at 28% 42%,var(--satin-light),transparent 56%),
+    repeating-linear-gradient(145deg,transparent 0 15%,var(--satin-fold) 24%,var(--satin-shadow) 29%,var(--satin-light) 35%,transparent 42% 54%);
+  animation:satin-reflection 16s ease-in-out infinite alternate;
+}
+.dress > .wrap{background:#fffaf0}
+@keyframes satin-reflection{
+  from{transform:translate3d(-2%,2%,0) rotate(-2deg) scale(1.02)}
+  to{transform:translate3d(3%,-3%,0) rotate(3deg) scale(1.07)}
+}
+@media(prefers-reduced-motion:reduce){
+  .date-section::before,.dress::before{animation:none}
+}
