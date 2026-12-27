@@ -131,8 +131,8 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   .open-letter{width:100%;height:100%;border-radius:0}
   .open-letter:focus-visible{outline-offset:-8px}
 }
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 20px 105px;color:#fff4e6;background:#282c20 url(assets/hero.webp) center/cover}
-.hero video,.hero::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 20px 105px;color:#fff4e6;background:#282c20 url(assets/couple-on-water.webp) center/cover}
+.hero::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";z-index:-1;background:linear-gradient(90deg,#181711d9,#25201770 42%,transparent 73%),linear-gradient(0deg,#1a171398,transparent 58%)}
 .hero .eyebrow{color:#ffe0bd}
 .hero h1{font-family:var(--script);font-size:clamp(3.65rem,9.3vw,9rem);line-height:1.03;font-weight:400;margin:16px auto;text-wrap:balance;max-width:14ch}
@@ -540,16 +540,17 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   .hero h1 { font-size: clamp(2.7rem, 11vw, 4.6rem); max-width: 17ch; margin-block: 8px; }
   .hero-date { font-size: 1.4rem; }
   .hero-next { left: 50%; bottom: 59px; z-index: 1; }
-  .countdown { min-height: max(580px, 90svh); align-items: start; padding: 55px 16px 85px; }
+  .countdown { min-height: max(660px, 90svh, 132vw); align-items: stretch; padding: 38px 16px 60px; }
   .ending-photo {
     --photo-offset:clamp(48px,8svh,74px);
     inset-block-start:var(--photo-offset);width:100%;height:calc(100% - var(--photo-offset));
     object-position:center 35%;mask-image:linear-gradient(to bottom,transparent,#000 22%);
   }
-  .countdown::after { background: linear-gradient(#261c19c2, #261c199e 24%, #261c1900 56%); }
-  .ending-copy { width: 100%; }
-  .ending-copy > p { translate: 0 -12px; }
-  .clock { margin: 18px auto 16px; }
+  .countdown::after { background: linear-gradient(#261c19c2, #261c1970 19%, transparent 33%, transparent 66%, #1c1513dc); }
+  .ending-copy { width: 100%; display:flex; flex-direction:column; align-items:center; }
+  .ending-copy > p { margin-top:auto; translate:none; }
+  .clock { margin: 12px auto 16px; }
+  .ending-copy h2 { font-size:clamp(1.95rem, 9vw, 3.2rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

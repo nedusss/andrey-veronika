@@ -9,7 +9,6 @@ function updateMusicButtonSize() {
 
 window.addEventListener('scroll', updateMusicButtonSize, { passive: true });
 window.addEventListener('pageshow', updateMusicButtonSize);
-const film = document.querySelector('#film');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function updateMusicButton() {
@@ -24,7 +23,7 @@ soundtrack.addEventListener('play', updateMusicButton);
 soundtrack.addEventListener('pause', updateMusicButton);
 soundtrack.volume = 0.55;
 
-const hero = film.closest('.hero');
+const hero = document.querySelector('.hero');
 const heroPhoto = hero.querySelector('.hero-photo');
 const root = document.documentElement;
 
@@ -48,7 +47,6 @@ openLetter.addEventListener('click', async () => {
   music.hidden = false;
   cover.hidden = true;
   if (!reducedMotion.matches) {
-    film.play().catch(() => {});
     hero.classList.add('playing');
   }
   document.querySelectorAll('[data-ornament]').forEach(ornament => ornamentObserver.observe(ornament));
