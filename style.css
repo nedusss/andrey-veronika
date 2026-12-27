@@ -737,24 +737,24 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 #companion-field[hidden]{display:none}
 
 /* Satin folds and a slowly shifting reflection. */
-.date-section,.dress{
+.date-section,.burgundy-fabric{
   position:relative;
   isolation:isolate;
 }
-.date-section,.dress{overflow:clip}
+.date-section,.burgundy-fabric{overflow:clip}
 .date-section{
   background:#e9e3cb;
   --satin-shadow:#575d34a6;
   --satin-fold:#9295759c;
   --satin-light:#fff9decc;
 }
-.dress{
+.burgundy-fabric{
   background:#40131e;
   --satin-shadow:#15030abf;
   --satin-fold:#78283eae;
   --satin-light:#bf768e9e;
 }
-.date-section::before,.dress::before{
+.date-section::before,.burgundy-fabric::before{
   content:"";
   position:absolute;
   z-index:-1;
@@ -772,7 +772,7 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   to{transform:translate3d(3%,-3%,0) rotate(3deg) scale(1.07)}
 }
 @media(prefers-reduced-motion:reduce){
-  .date-section::before,.dress::before{animation:none}
+  .date-section::before,.burgundy-fabric::before{animation:none}
 }
 .envelope-sprig{
   position:absolute;
@@ -793,4 +793,19 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 }
 @keyframes seal-glow{
   30%{filter:brightness(1.25) drop-shadow(0 0 10px #ffe0a2) drop-shadow(0 0 24px #ff9a38)}
+}
+.burgundy-fabric .dress,.burgundy-fabric .guest-details{background:transparent}
+.dress,.rsvp{position:relative}
+.fabric-corner{position:absolute;pointer-events:none;width:clamp(100px,21vw,265px);aspect-ratio:1.2;z-index:-1}
+.fabric-corner img{position:absolute;object-fit:contain;filter:drop-shadow(0 3px 4px #25131235)}
+.fabric-leaves{width:93%;height:100%;left:5%;top:0;transform-origin:20% 28%}
+.fabric-flower{width:70%;height:92%;left:-8%;top:8%;transform-origin:55% 65%}
+.date-left{top:-1.5rem;left:-2%;rotate:24deg}
+.date-right{top:clamp(195px,28vw,370px);right:-5%;rotate:145deg}
+.dress-left{top:-1rem;left:-2%;rotate:15deg}
+.rsvp-right{top:clamp(-100px,-9vw,-36px);right:-2%;rotate:165deg}
+@media(prefers-reduced-motion:no-preference){
+ .fabric-leaves{animation:fabric-sway 7s ease-in-out infinite alternate}
+ .fabric-flower{animation:fabric-sway 9s -3s ease-in-out infinite alternate-reverse}
+ @keyframes fabric-sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg) translateY(3px)}}
 }
