@@ -122,7 +122,7 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   opacity:0;transform:translateY(-13px) rotate(13deg) scale(1.12);
   transition-duration:.6s,.35s,.68s;
 }
-.opening .envelope-heading,.opening .open-label{opacity:0}
+.illuminated .envelope-heading,.illuminated .open-label{opacity:0}
 .opening .fold-top{transform:rotateX(109deg)}
 .opening .fold-left{transform:rotateY(-103deg)}
 .opening .fold-right{transform:rotateY(102deg)}
@@ -824,4 +824,13 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 @media(prefers-reduced-motion:no-preference){
  .ornament-bouquet.ornament-in-view{animation:bouquet-drift 6s ease-in-out infinite alternate}
  @keyframes bouquet-drift{from{transform:rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+}
+.fold-relief{
+  filter:drop-shadow(0 0 2px #fff3ac) drop-shadow(0 0 6px #ffae42) drop-shadow(0 0 14px #f58418);
+}
+.envelope-fold::before{transition:filter 1.45s ease-in-out}
+.illuminated .envelope-fold::before{filter:sepia(.72) brightness(1.7) saturate(1.55)}
+.illuminated .fold-top::before,.illuminated .fold-bottom::before{filter:sepia(.6) brightness(1.9) saturate(1.15)}
+.illuminated .fold-relief{
+  background:radial-gradient(ellipse at 50% 50%,#ffb94955,transparent 58%);
 }
