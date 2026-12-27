@@ -774,22 +774,11 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 @media(prefers-reduced-motion:reduce){
   .date-section::before,.burgundy-fabric::before{animation:none}
 }
-.envelope-sprig{
-  position:absolute;
-  top:32%;
-  width:22%;
-  height:36%;
-  object-fit:contain;
-  opacity:0;
-  pointer-events:none;
-}
-.fold-left .envelope-sprig{left:2%;transform:rotate(-25deg)}
-.fold-right .envelope-sprig{right:2%;transform:scaleX(-1) rotate(-25deg)}
-.opening .envelope-sprig{animation:sprig-glow .95s ease-in-out both}
-.opening .wax{animation:seal-glow .68s ease-out both}
+.fold-relief{position:absolute;inset:0;width:100%;height:100%;clip-path:var(--fold-shape);opacity:0;pointer-events:none}
+.opening .fold-relief{animation:sprig-glow 1.15s ease-in-out both}.opening .wax{animation:seal-glow .68s ease-out both}
 @keyframes sprig-glow{
   0%,100%{opacity:0}
-  35%{opacity:1;filter:brightness(1.7) sepia(.75) drop-shadow(0 0 8px #ffc468) drop-shadow(0 0 16px #f3983a)}
+  28%,48%{opacity:1}
 }
 @keyframes seal-glow{
   30%{filter:brightness(1.25) drop-shadow(0 0 10px #ffe0a2) drop-shadow(0 0 24px #ff9a38)}

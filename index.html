@@ -6,17 +6,26 @@
   <meta name="theme-color" content="#252719">
   <title>Андрей и Вероника · 16 июля 2027</title>
   <meta name="description" content="Приглашение на свадьбу Андрея и Вероники, 16 июля 2027 года.">
-  <link rel="stylesheet" href="style.css?v=botanical-satin">
+  <link rel="stylesheet" href="style.css?v=all-branches">
   <script defer src="app.js?v=dance-song"></script>
 </head>
 <body>
   <div class="cover" id="cover">
     <button class="open-letter" id="open-letter" type="button" aria-label="Открыть приглашение">
       <span class="envelope" aria-hidden="true">
-        <span class="envelope-fold fold-left"><img class="envelope-sprig" src="assets/ornament-olive.webp" alt=""></span>
-        <span class="envelope-fold fold-right"><img class="envelope-sprig" src="assets/ornament-olive.webp" alt=""></span>
-        <span class="envelope-fold fold-bottom"></span>
-        <span class="envelope-fold fold-top"></span>
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs><filter id="leaf-relief" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="1.1" result="detail"/>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="base"/>
+            <feComposite in="detail" in2="base" operator="arithmetic" k2="1" k3="-1" result="edges"/>
+            <feColorMatrix in="edges" type="matrix" values="0 0 0 0 1  0 0 0 0 .76  0 0 0 0 .38  4 9 2 0 -.055"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#ffc16b"/>
+          </filter></defs>
+        </svg>
+        <span class="envelope-fold fold-left"><svg class="fold-relief" aria-hidden="true"><image href="assets/envelope-paper.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#leaf-relief)"/></svg></span>
+        <span class="envelope-fold fold-right"><svg class="fold-relief" aria-hidden="true"><image href="assets/envelope-paper.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#leaf-relief)"/></svg></span>
+        <span class="envelope-fold fold-bottom"><svg class="fold-relief" aria-hidden="true"><image href="assets/envelope-paper.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#leaf-relief)"/></svg></span>
+        <span class="envelope-fold fold-top"><svg class="fold-relief" aria-hidden="true"><image href="assets/envelope-paper.webp" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#leaf-relief)"/></svg></span>
         <img class="wax" src="assets/envelope-heart-seal.webp" alt="">
         <span class="envelope-heading">Свадебное приглашение</span>
       </span>
