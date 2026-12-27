@@ -736,24 +736,6 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 #companion-field:not([hidden]){margin-top:14px}
 #companion-field[hidden]{display:none}
 
-/* Warm light follows the paper folds as the envelope opens. */
-.envelope-fold::before{
-  background:
-    radial-gradient(ellipse at var(--light-origin), #ffc37480, #e08b3150 28%, transparent 64%),
-    var(--fold-light),
-    var(--envelope-stock) center/cover;
-}
-.fold-left{--light-origin:40% 55%}
-.fold-right{--light-origin:60% 48%}
-.fold-top{--light-origin:50% 30%}
-.fold-bottom{--light-origin:50% 78%}
-.envelope-fold::after{
-  background:linear-gradient(120deg,#ffe5a0 0%,#ffb04e 46%,#fff0bf 54%,#b86d29 100%);
-  opacity:.8;
-}
-.envelope .wax{
-  filter:drop-shadow(0 0 7px #ffe0a2b3) drop-shadow(0 0 25px #ff9a38b8) drop-shadow(0 6px 6px #24160c);
-}
 /* Satin folds and a slowly shifting reflection. */
 .date-section,.dress{
   position:relative;
@@ -791,4 +773,24 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 }
 @media(prefers-reduced-motion:reduce){
   .date-section::before,.dress::before{animation:none}
+}
+.envelope-sprig{
+  position:absolute;
+  top:32%;
+  width:22%;
+  height:36%;
+  object-fit:contain;
+  opacity:0;
+  pointer-events:none;
+}
+.fold-left .envelope-sprig{left:2%;transform:rotate(-25deg)}
+.fold-right .envelope-sprig{right:2%;transform:scaleX(-1) rotate(-25deg)}
+.opening .envelope-sprig{animation:sprig-glow .95s ease-in-out both}
+.opening .wax{animation:seal-glow .68s ease-out both}
+@keyframes sprig-glow{
+  0%,100%{opacity:0}
+  35%{opacity:1;filter:brightness(1.7) sepia(.75) drop-shadow(0 0 8px #ffc468) drop-shadow(0 0 16px #f3983a)}
+}
+@keyframes seal-glow{
+  30%{filter:brightness(1.25) drop-shadow(0 0 10px #ffe0a2) drop-shadow(0 0 24px #ff9a38)}
 }
