@@ -542,13 +542,14 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   .hero-next { left: 50%; bottom: 59px; z-index: 1; }
   .countdown { min-height: max(660px, 90svh, 132vw); align-items: stretch; padding: 38px 16px 60px; }
   .ending-photo {
-    --photo-offset:clamp(48px,8svh,74px);
+    --photo-offset:clamp(84px,12svh,118px);
     inset-block-start:var(--photo-offset);width:100%;height:calc(100% - var(--photo-offset));
     object-position:center 35%;mask-image:linear-gradient(to bottom,transparent,#000 22%);
   }
-  .countdown::after { background: linear-gradient(#261c19c2, #261c1970 19%, transparent 33%, transparent 66%, #1c1513dc); }
+  .countdown::after { background: linear-gradient(#261c19c2, #261c1970 25%, transparent 41%); }
   .ending-copy { width: 100%; display:flex; flex-direction:column; align-items:center; }
-  .ending-copy > p { margin-top:auto; translate:none; }
+  .ending-copy > p { margin-top:0; translate:none; }
+  .countdown p span { font-size:clamp(1.7rem,7.8vw,2.6rem); }
   .clock { margin: 12px auto 16px; }
   .ending-copy h2 { font-size:clamp(1.95rem, 9vw, 3.2rem); }
 }
