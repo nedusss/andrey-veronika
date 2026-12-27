@@ -68,7 +68,10 @@
           <svg class="ring-scene" viewBox="34 694 521 256" role="img" aria-labelledby="ring-scene-title">
             <title id="ring-scene-title">Рука надевает обручальное кольцо на палец</title>
             <defs>
-              <image id="hands-source" href="assets/calendar-reference.png" width="589" height="1280"/>
+              <filter id="hand-ink" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.2126 -.7152 -.0722 1 0"/>
+              </filter>
+              <image filter="url(#hand-ink)" id="hands-source" href="assets/calendar-reference.png" width="589" height="1280"/>
               <clipPath id="holding-crop"><path d="M34 694H281V752L255 753 247 751 243 755 239 765 242 775 251 777 255 789 229 804 196 823 168 950H34Z"/></clipPath>
               <clipPath id="receiving-crop"><path d="M258 765H555V950H219V809L235 802 265 792 257 780Z"/></clipPath>
             </defs>
