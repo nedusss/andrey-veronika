@@ -735,3 +735,22 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 
 #companion-field:not([hidden]){margin-top:14px}
 #companion-field[hidden]{display:none}
+
+/* Warm light follows the paper folds as the envelope opens. */
+.envelope-fold::before{
+  background:
+    radial-gradient(ellipse at var(--light-origin), #ffc37480, #e08b3150 28%, transparent 64%),
+    var(--fold-light),
+    var(--envelope-stock) center/cover;
+}
+.fold-left{--light-origin:40% 55%}
+.fold-right{--light-origin:60% 48%}
+.fold-top{--light-origin:50% 30%}
+.fold-bottom{--light-origin:50% 78%}
+.envelope-fold::after{
+  background:linear-gradient(120deg,#ffe5a0 0%,#ffb04e 46%,#fff0bf 54%,#b86d29 100%);
+  opacity:.8;
+}
+.envelope .wax{
+  filter:drop-shadow(0 0 7px #ffe0a2b3) drop-shadow(0 0 25px #ff9a38b8) drop-shadow(0 6px 6px #24160c);
+}
