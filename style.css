@@ -205,11 +205,11 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ring-scene{display:block;width:94%;height:auto;margin:clamp(18px,4vw,37px) auto 0;isolation:isolate}
-.ring-holding{mix-blend-mode:multiply;transform-box:view-box;transform-origin:left top}
-.ring-band{fill:none;stroke:#43403e;stroke-width:2.2}
+.ring-holding{transform-box:view-box;transform-origin:left top}
+.ring-band{fill:none;stroke:#ffdc91;stroke-width:2.8}
 .ring-seated,.ring-highlight{opacity:0}
-.ring-seated{stroke:#82796c;stroke-width:3;stroke-linecap:round}
-.ring-highlight{stroke:#dfd7c6;stroke-width:1.1;stroke-linecap:round}
+.ring-seated{stroke:#875220;stroke-width:4;stroke-linecap:round}
+.ring-highlight{stroke:#ffdb83;stroke-width:1.6;stroke-linecap:round}
 .ring-scene.in-view{--ring-duration:3.6s}
 .ring-scene.in-view .ring-holding{animation:move-hand var(--ring-duration) ease-in-out both}
 .ring-scene.in-view .ring-band{animation:slide-ring var(--ring-duration) ease-in-out both}
