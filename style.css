@@ -738,48 +738,32 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 #companion-field:not([hidden]){margin-top:14px}
 #companion-field[hidden]{display:none}
 
-/* Satin folds and a slowly shifting reflection. */
-.date-section,.burgundy-fabric{
-  position:relative;
-  isolation:isolate;
-}
-.date-section,.burgundy-fabric{overflow:clip}
-.date-section{
-  background:#e9e3cb;
-  --fabric:url(assets/satin-olive.webp);
-}
-.burgundy-fabric{
-  background:#40131e;
-  --fabric:url(assets/satin-wine.webp);
-}
-.date-section::before,.burgundy-fabric::before{
-  content:"";
+.date-section,.burgundy-fabric{position:relative;isolation:isolate;overflow:clip}
+.date-section{background:#e9e3cb}
+.burgundy-fabric{background:#40131e}
+.dress > .wrap{background:#f8eee6}
+
+/* The light map uses the same dimensions and crop as the embossed paper. */
+.fold-relief{
   position:absolute;
-  z-index:-1;
-  inset:-25px -6%;
+  inset:0;
+  clip-path:var(--fold-shape);
   pointer-events:none;
-  background:var(--fabric) center top / 100% auto repeat-y;
-  animation:satin-reflection 11s ease-in-out infinite alternate;
+  opacity:0;
+  background:url(assets/leaf-light.png) center/cover;
+  filter:drop-shadow(0 0 2px #ffda7e) drop-shadow(0 0 6px #ff9a37);
 }
-.date-section::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
-  background:radial-gradient(ellipse 52% 220px at 50% 166px,#f9f2df 6%,#f6eedcbf 53%,transparent);
-}
-.dress > .wrap{background:radial-gradient(ellipse,#fff9f1,#efe2d9)}
-@keyframes satin-reflection{
-  from{transform:translate3d(-2%, -12px,0)}
-  to{transform:translate3d(2%, 12px,0)}
-}@media(prefers-reduced-motion:reduce){
-  .date-section::before,.burgundy-fabric::before{animation:none}
-}
-.fold-relief{position:absolute;inset:0;width:100%;height:100%;clip-path:var(--fold-shape);opacity:0;pointer-events:none}
-.illuminated .fold-relief{animation:sprig-glow 2.2s ease-in-out both}
-.illuminated .wax{animation:seal-glow 2.2s ease-in-out both}
+.illuminated .fold-relief{
+  mask-image:radial-gradient(ellipse at 50% 51%,black 51%,transparent 71%);
+  mask-position:center;
+  mask-repeat:no-repeat;
+  animation:sprig-glow 2.2s ease-in-out both;
+}.illuminated .wax{animation:seal-glow 2.2s ease-in-out both}
 @keyframes sprig-glow{
-  from{opacity:0}
-  65%,100%{opacity:1}
-}
-@keyframes seal-glow{
+  from{opacity:0;mask-size:5% 5%}
+  25%{opacity:1}
+  67%,100%{opacity:1;mask-size:220% 220%}
+}@keyframes seal-glow{
   from{filter:var(--wax-shadow)}
   65%,100%{filter:var(--wax-shadow) brightness(1.25) drop-shadow(0 0 10px #ffe0a2) drop-shadow(0 0 24px #ff9a38)}
 }
@@ -834,6 +818,4 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 .envelope-fold::before{transition:filter 1.45s ease-in-out}
 .illuminated .envelope-fold::before{filter:sepia(.72) brightness(1.7) saturate(1.55)}
 .illuminated .fold-top::before,.illuminated .fold-bottom::before{filter:sepia(.6) brightness(1.9) saturate(1.15)}
-.illuminated .fold-relief{
-  background:radial-gradient(ellipse at 50% 50%,#ffb94955,transparent 58%);
-}
+.illuminated 
