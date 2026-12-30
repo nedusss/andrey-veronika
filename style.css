@@ -899,24 +899,3 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
   .hero-photo{object-position:center 34%}
   .hero{--petal-size:min(11vw,15svh)}
 }
-
-
-.countdown{--trim:clamp(54px,16vw,96px);padding-top:calc(30px + var(--trim))}
-.ending-lace{
-  position:absolute;inset:0 0 auto;height:var(--trim);
-  display:flex;overflow:hidden;background:#f0d7df;pointer-events:none;
-}
-.ending-lace i{position:relative;flex:1;overflow:hidden;mix-blend-mode:multiply;container-type:size}
-.ending-lace i:nth-child(even){transform:scaleX(-1)}
-.ending-lace i::before{
-  content:"";position:absolute;left:0;top:100%;width:100cqh;height:100cqw;
-  background:url(assets/burgundy-lace.png) 100% 20% / 211% 320%;
-  transform:rotate(-90deg);transform-origin:top left;
-}
-@media(max-width:1550px){.ending-lace i:nth-child(n+8){display:none}}
-@media(max-width:1100px){.ending-lace i:nth-child(n+6){display:none}}
-@media(max-width:720px){
-  .ending-lace i:nth-child(n+4){display:none}
-  .countdown{padding-top:calc(22px + var(--trim));min-height:calc(max(660px,90svh,132vw) + var(--trim))}
-  .ending-photo{--photo-offset:calc(clamp(84px,12svh,118px) + var(--trim))}
-}

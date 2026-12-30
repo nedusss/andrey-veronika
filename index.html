@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#252719">
   <title>Андрей и Вероника · 16 июля 2027</title>
   <meta name="description" content="Приглашение на свадьбу Андрея и Вероники, 16 июля 2027 года.">
-  <link rel="stylesheet" href="style.css?v=ending-lace">
+  <link rel="stylesheet" href="style.css?v=warm-hands">
   <script defer src="app.js?v=clear-portrait"></script>
 </head>
 <body>
@@ -71,14 +71,29 @@
           <svg class="ring-scene" viewBox="34 694 521 256" role="img" aria-labelledby="ring-scene-title">
             <title id="ring-scene-title">Рука надевает обручальное кольцо на палец</title>
             <defs>
-              <filter id="hand-ink" color-interpolation-filters="sRGB">
-                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .947  0 0 0 0 .84  -.2126 -.7152 -.0722 1 0"/>
+              <filter id="holding-tone" color-interpolation-filters="sRGB">
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.2126 -.7152 -.0722 1 0"/>
+                <feComponentTransfer>
+                  <feFuncR type="table" tableValues=".82 .94 .99 1"/>
+                  <feFuncG type="table" tableValues=".51 .65 .79 .9"/>
+                  <feFuncB type="table" tableValues=".38 .49 .66 .8"/>
+                  <feFuncA type="table" tableValues="0 .46 .93 1 1"/>
+                </feComponentTransfer>
               </filter>
-              <image filter="url(#hand-ink)" id="hands-source" href="assets/calendar-reference.png" width="589" height="1280"/>
+              <filter id="receiving-tone" color-interpolation-filters="sRGB">
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.2126 -.7152 -.0722 1 0"/>
+                <feComponentTransfer>
+                  <feFuncR type="table" tableValues=".94 1 1 1"/>
+                  <feFuncG type="table" tableValues=".66 .78 .86 .94"/>
+                  <feFuncB type="table" tableValues=".55 .67 .77 .86"/>
+                  <feFuncA type="table" tableValues="0 .46 .93 1 1"/>
+                </feComponentTransfer>
+              </filter>
+              <image id="hands-source" href="assets/calendar-reference.png" width="589" height="1280"/>
               <clipPath id="holding-crop"><path d="M34 694H281V752L255 753 247 751 243 755 239 765 242 775 251 777 255 789 229 804 196 823 168 950H34Z"/></clipPath>
               <clipPath id="receiving-crop"><path d="M258 765H555V950H219V809L235 802 265 792 257 780Z"/></clipPath>
             </defs>
-            <use href="#hands-source" clip-path="url(#receiving-crop)"/>
+            <use href="#hands-source" filter="url(#receiving-tone)" clip-path="url(#receiving-crop)"/>
             <g class="ring-band">
               <g transform="translate(248 761) rotate(23)">
                 <ellipse class="ring-loose" rx="4.3" ry="11.5"/>
@@ -86,7 +101,7 @@
                 <path class="ring-highlight" d="M-1 -5.8C-5 -4 -5 3 -2 5.2"/>
               </g>
             </g>
-            <g class="ring-holding"><use href="#hands-source" clip-path="url(#holding-crop)"/></g>
+            <g class="ring-holding"><use href="#hands-source" filter="url(#holding-tone)" clip-path="url(#holding-crop)"/></g>
           </svg>
         </div>
       </div>
@@ -249,7 +264,6 @@
 
     </div>
     <footer class="countdown">
-      <div class="ending-lace" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <img class="ending-photo" src="assets/couple-cover.webp" alt="Андрей и Вероника на фоне гор" width="960" height="1280" loading="lazy" decoding="async">
       <div class="ending-copy">
         <h2 id="countdown-title">До нашей встречи</h2>
