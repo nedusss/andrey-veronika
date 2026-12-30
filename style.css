@@ -818,4 +818,27 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 .envelope-fold::before{transition:filter 1.45s ease-in-out}
 .illuminated .envelope-fold::before{filter:sepia(.72) brightness(1.7) saturate(1.55)}
 .illuminated .fold-top::before,.illuminated .fold-bottom::before{filter:sepia(.6) brightness(1.9) saturate(1.15)}
-.illuminated 
+.burgundy-fabric .dress > .wrap{
+  background: url(assets/dress-lace.svg) center/100% 100% no-repeat;
+  border:0;
+  box-shadow:none;
+  padding:clamp(78px,17vw,112px) min(15vw,86px);
+  width:min(580px,98%);
+  border-radius:0;
+}
+.dress .palette{width:80%;max-width:225px}
+.dress .ornament-bow{top:4%}
+.dress p{max-width:24ch}
+.calendar-picture::before{
+  content:"";
+  position:absolute;
+  inset:1%;
+  background:url(assets/calendar-scrolls.svg) center/100% 100% no-repeat;
+  pointer-events:none;
+}
+.calendar-picture{padding-top:14%;padding-inline:0;aspect-ratio:2/3}
+.calendar table{width:73%}
+.calendar td{height:clamp(24px,6.7vw,34px)}
+.rsvp-layout{position:relative;overflow:hidden;padding-top:clamp(105px,26vw,168px)}
+.rsvp-intro{position:static}
+.guest-lace{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 1px 1px #75453955)}

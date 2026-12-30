@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 734" preserveAspectRatio="none"><defs><g id="flower" fill="#fffdf5" stroke="#d3bdac" stroke-width=".45"><ellipse rx="3.1" ry="5.6" cy="-5" transform="rotate(0)"/>
+<ellipse rx="3.1" ry="5.6" cy="-5" transform="rotate(60)"/>
+<ellipse rx="3.1" ry="5.6" cy="-5" transform="rotate(120)"/>
+<ellipse rx="3.1" ry="5.6" cy="-5" transform="rotate(180)"/>
+<ellipse rx="3.1" ry="5.6" cy="-5" transform="rotate(240)"/>
+<ellipse rx="3.1" ry="5.6" cy="-5" transform="rotate(300)"/><circle r="2.8" fill="#d9bda4"/></g><path id="stitch" d="M-20 1 Q0 -15 20 1 L20 24 Q0 44 -20 24Z" fill="#efe2d6" stroke="#fffaf4" stroke-width="2"/><g id="pattern"><use href="#stitch"/><path d="M-19 4Q0 -10 19 4M-20 21Q0 42 20 21M-19 16C-17 1 -3 4 -8 12C-11 16 -14 11 -11 10M19 16C17 1 3 4 8 12C11 16 14 11 11 10" fill="none" stroke="#fffdf7" stroke-width="1.7"/><path d="M-20 23Q0 46 20 23" fill="none" stroke="#c7ab98" stroke-width="1.2" stroke-dasharray="1 2"/><use href="#flower" y="18"/></g></defs><ellipse cx="250" cy="367" rx="239" ry="355" fill="#faf2ea"/><use href="#pattern" transform="translate(250.00 12.00) rotate(0.00) scale(0.802 1)"/>
+<use href="#pattern" transform="translate(281.20 15.04) rotate(11.06) scale(0.810 1)"/>
+<use href="#pattern" transform="translate(311.86 24.10) rotate(21.70) scale(0.834 1)"/>
+<use href="#pattern" transform="translate(341.46 39.02) rotate(31.60) scale(0.870 1)"/>
+<use href="#pattern" transform="translate(369.50 59.56) rotate(40.62) scale(0.915 1)"/>
+<use href="#pattern" transform="translate(395.49 85.36) rotate(48.74) scale(0.965 1)"/>
+<use href="#pattern" transform="translate(419.00 115.98) rotate(56.05) scale(1.016 1)"/>
+<use href="#pattern" transform="translate(439.61 150.89) rotate(62.68) scale(1.064 1)"/>
+<use href="#pattern" transform="translate(456.98 189.50) rotate(68.76) scale(1.107 1)"/>
+<use href="#pattern" transform="translate(470.81 231.15) rotate(74.42) scale(1.143 1)"/>
+<use href="#pattern" transform="translate(480.86 275.12) rotate(79.77) scale(1.169 1)"/>
+<use href="#pattern" transform="translate(486.96 320.66) rotate(84.93) scale(1.186 1)"/>
+<use href="#pattern" transform="translate(489.00 367.00) rotate(90.00) scale(1.192 1)"/>
+<use href="#pattern" transform="translate(486.96 413.34) rotate(95.07) scale(1.186 1)"/>
+<use href="#pattern" transform="translate(480.86 458.88) rotate(100.23) scale(1.169 1)"/>
+<use href="#pattern" transform="translate(470.81 502.85) rotate(105.58) scale(1.143 1)"/>
+<use href="#pattern" transform="translate(456.98 544.50) rotate(111.24) scale(1.107 1)"/>
+<use href="#pattern" transform="translate(439.61 583.11) rotate(117.32) scale(1.064 1)"/>
+<use href="#pattern" transform="translate(419.00 618.02) rotate(123.95) scale(1.016 1)"/>
+<use href="#pattern" transform="translate(395.49 648.64) rotate(131.26) scale(0.965 1)"/>
+<use href="#pattern" transform="translate(369.50 674.44) rotate(139.38) scale(0.915 1)"/>
+<use href="#pattern" transform="translate(341.46 694.98) rotate(148.40) scale(0.870 1)"/>
+<use href="#pattern" transform="translate(311.86 709.90) rotate(158.30) scale(0.834 1)"/>
+<use href="#pattern" transform="translate(281.20 718.96) rotate(168.94) scale(0.810 1)"/>
+<use href="#pattern" transform="translate(250.00 722.00) rotate(180.00) scale(0.802 1)"/>
+<use href="#pattern" transform="translate(218.80 718.96) rotate(-168.94) scale(0.810 1)"/>
+<use href="#pattern" transform="translate(188.14 709.90) rotate(-158.30) scale(0.834 1)"/>
+<use href="#pattern" transform="translate(158.54 694.98) rotate(-148.40) scale(0.870 1)"/>
+<use href="#pattern" transform="translate(130.50 674.44) rotate(-139.38) scale(0.915 1)"/>
+<use href="#pattern" transform="translate(104.51 648.64) rotate(-131.26) scale(0.965 1)"/>
+<use href="#pattern" transform="translate(81.00 618.02) rotate(-123.95) scale(1.016 1)"/>
+<use href="#pattern" transform="translate(60.39 583.11) rotate(-117.32) scale(1.064 1)"/>
+<use href="#pattern" transform="translate(43.02 544.50) rotate(-111.24) scale(1.107 1)"/>
+<use href="#pattern" transform="translate(29.19 502.85) rotate(-105.58) scale(1.143 1)"/>
+<use href="#pattern" transform="translate(19.14 458.88) rotate(-100.23) scale(1.169 1)"/>
+<use href="#pattern" transform="translate(13.04 413.34) rotate(-95.07) scale(1.186 1)"/>
+<use href="#pattern" transform="translate(11.00 367.00) rotate(-90.00) scale(1.192 1)"/>
+<use href="#pattern" transform="translate(13.04 320.66) rotate(-84.93) scale(1.186 1)"/>
+<use href="#pattern" transform="translate(19.14 275.12) rotate(-79.77) scale(1.169 1)"/>
+<use href="#pattern" transform="translate(29.19 231.15) rotate(-74.42) scale(1.143 1)"/>
+<use href="#pattern" transform="translate(43.02 189.50) rotate(-68.76) scale(1.107 1)"/>
+<use href="#pattern" transform="translate(60.39 150.89) rotate(-62.68) scale(1.064 1)"/>
+<use href="#pattern" transform="translate(81.00 115.98) rotate(-56.05) scale(1.016 1)"/>
+<use href="#pattern" transform="translate(104.51 85.36) rotate(-48.74) scale(0.965 1)"/>
+<use href="#pattern" transform="translate(130.50 59.56) rotate(-40.62) scale(0.915 1)"/>
+<use href="#pattern" transform="translate(158.54 39.02) rotate(-31.60) scale(0.870 1)"/>
+<use href="#pattern" transform="translate(188.14 24.10) rotate(-21.70) scale(0.834 1)"/>
+<use href="#pattern" transform="translate(218.80 15.04) rotate(-11.06) scale(0.810 1)"/></svg>
