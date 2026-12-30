@@ -2,7 +2,7 @@
 @font-face{font-family:Cormorant;src:url(assets/cormorant.woff2);font-weight:500 600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Vibes;src:url(assets/vibes-ru.woff2);font-display:swap;unicode-range:U+0400-045F}
 @font-face{font-family:BadScript;src:url(assets/bad-script-ru.woff2);font-display:swap;unicode-range:U+0400-045F}
-:root{--ink:#30271e;--cream:#f6eee1;--program-paper:#f0d7df;--wine:#681f37;--olive:#282e21;--frame-olive:#68704f;--frame-olive-muted:#858e6c;--frame-olive-light:#bfc5a5;--gold:#e5c4a0;--paper:#f0dfc8;--serif:Cormorant,Georgia,serif;--script:Vibes,BadScript,Georgia,serif}
+:root{--wedding-olive:#5e573d;--wedding-burgundy:#40151f;--ink:#30271e;--cream:#f6eee1;--program-paper:#f0d7df;--wine:#681f37;--olive:#282e21;--frame-olive:#68704f;--frame-olive-muted:#858e6c;--frame-olive-light:#bfc5a5;--gold:#e5c4a0;--paper:#f0dfc8;--serif:Cormorant,Georgia,serif;--script:Vibes,BadScript,Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html:has(#rsvp:focus-within){scroll-behavior:auto}
@@ -739,8 +739,8 @@ h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.05em;text-w
 #companion-field[hidden]{display:none}
 
 .date-section,.burgundy-fabric{position:relative;isolation:isolate;overflow:clip}
-.date-section{background:#e9e3cb}
-.burgundy-fabric{background:#40131e}
+.date-section{background:var(--wedding-olive);color:#fff8ea}
+.burgundy-fabric{background:var(--wedding-burgundy)}
 .dress > .wrap{background:#f8eee6}
 
 /* The light map uses the same dimensions and crop as the embossed paper. */
